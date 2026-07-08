@@ -1,0 +1,21 @@
+# Visual Studio
+/.vs/
+/x64/
+/Debug/
+/Release/
+
+# Intermediates
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# Project-specific overrides
+/release/
+/nvapi-cmd.exe
+*.zip
+source/*
+!source/nvapi-cmd/
+source/nvapi-cmd/*
+!source/nvapi-cmd/nvapi-cmd.cpp
