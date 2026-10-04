@@ -1148,7 +1148,23 @@ int main(int argc, char* argv[])
 		ParseInitArgs(argc, argv);
 
 		if (LogFileEnable)
-			LogFile = fopen("log.txt", "a");
+		{
+			char exePath[MAX_PATH];
+			if (GetModuleFileNameA(NULL, exePath, MAX_PATH) > 0)
+			{
+				char* lastSlash = strrchr(exePath, '\\');
+				if (!lastSlash) lastSlash = strrchr(exePath, '/');
+				if (lastSlash)
+					strcpy(lastSlash + 1, "log.txt");
+				else
+					strcpy(exePath, "log.txt");
+				LogFile = fopen(exePath, "a");
+			}
+			else
+			{
+				LogFile = fopen("log.txt", "a");
+			}
+		}
 
 		if (NvApi)
 		{
