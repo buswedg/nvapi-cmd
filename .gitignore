@@ -19,3 +19,7 @@ source/*
 !source/nvapi-cmd/
 source/nvapi-cmd/*
 !source/nvapi-cmd/nvapi-cmd.cpp
+
+# Local developer tools and private runners
+local/
+scripts/local/
