@@ -20,6 +20,9 @@ source/*
 source/nvapi-cmd/*
 !source/nvapi-cmd/nvapi-cmd.cpp
 
+# Runtime logon profile
+logon_profile.bat
+
 # Local developer tools and private runners
 local/
 scripts/local/

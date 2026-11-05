@@ -10,8 +10,13 @@ try
 
     # Ensure target script exists
     if (-not (Test-Path $TargetScript)) {
-        Write-Host "ERROR: Target logon script not found at '$TargetScript'." -ForegroundColor Red
-        return
+        if (Test-Path "$ProjectRoot\logon_profile.dist.bat") {
+            Copy-Item "$ProjectRoot\logon_profile.dist.bat" $TargetScript
+            Write-Host "Provisioned logon_profile.bat from template." -ForegroundColor Green
+        } else {
+            Write-Host "ERROR: Target logon script not found at '$TargetScript'." -ForegroundColor Red
+            return
+        }
     }
 
 
