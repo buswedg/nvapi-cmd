@@ -59,9 +59,14 @@ if exist "Install-Task.ps1" (
     copy /y "Install-Task.ps1" "release\" >nul
 )
 
-:: Copy logon profile to release directory
-if exist "logon_profile.bat" (
-    copy /y "logon_profile.bat" "release\" >nul
+:: Copy logon profile template to release directory
+if exist "logon_profile.dist.bat" (
+    copy /y "logon_profile.dist.bat" "release\" >nul
+)
+
+:: Copy documentation to release directory
+if exist "README.md" (
+    copy /y "README.md" "release\" >nul
 )
 
 
